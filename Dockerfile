@@ -8,6 +8,8 @@ RUN npm ci
 
 COPY . .
 
+ARG VITE_API_BASE_URL
+ENV VITE_API_BASE_URL=http://localhost:5000/api
 RUN npm run build
 
 FROM nginx:alpine
